@@ -1,0 +1,26 @@
+# Maven (server)
+server/target/
+
+# Gradle (client)
+client/.gradle/
+client/build/
+client/bin/
+.gradle/
+build/
+
+# Fabric Loom
+client/run/
+client/.loom-cache/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS
+.DS_Store
+Thumbs.db

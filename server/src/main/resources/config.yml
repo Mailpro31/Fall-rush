@@ -1,0 +1,134 @@
+# =====================================================================
+#  FALL RUSH — configuration (v5)
+#  Toutes les valeurs numeriques du cahier des charges sont ici, avec
+#  leur valeur par defaut. Les valeurs marquees "persistant" peuvent
+#  etre ecrasees a chaud par des commandes (/time, /compteurwin, ...)
+#  et sont alors recopiees dans data.yml (voir persistence).
+# =====================================================================
+
+# --- Monde et geometrie de la tour (section 10) ---
+world:
+  # Nom du monde ou se trouve la tour.
+  name: world
+  # Centre commun (axe vertical) des 5 plateformes.
+  center-x: 0
+  center-z: 0
+  # Y de la plateforme la plus basse (plateforme 1).
+  base-y: 100
+  # Ecart vertical entre deux plateformes.
+  spacing: 5
+  # Nombre de plateformes (section 10 : 5).
+  platform-count: 5
+  # Rayons du disque (section 10) : 16 <= x^2+z^2 <= 121.
+  inner-radius: 4
+  outer-radius: 11
+  # Sol = laine rouge, indestructible. Y du sol et rayon du tapis genere.
+  ground-y: 64
+  ground-pad-radius: 26
+  ground-material: RED_WOOL
+  # Force-load permanent des chunks de la tour (section 11.2).
+  force-load-chunks: true
+
+# --- Materiaux des plateformes (section 10, une couleur par plateforme) ---
+# Doit contenir exactement platform-count entrees, de bas en haut.
+platform-materials:
+  - YELLOW_CONCRETE      # Plateforme 1
+  - CYAN_CONCRETE        # Plateforme 2
+  - LIME_CONCRETE        # Plateforme 3 (vert clair)
+  - PURPLE_CONCRETE      # Plateforme 4
+  - WHITE_CONCRETE       # Plateforme 5
+
+# --- Chrono (sections 2, 4 /time) ---
+timer:
+  # Duree par defaut d'une manche, en secondes (persistant via /time).
+  default-seconds: 180
+  # Delai de securite si le 1er contact au sol n'est jamais detecte (11.6).
+  safety-start-seconds: 5
+
+# --- Cage d'attente de /start (section 2) ---
+cage:
+  # Hauteur de la cage au-dessus de la plateforme 1.
+  height-above: 10
+  # Cote de la cage (5x5) et cote du trou central (3x3).
+  size: 5
+  hole-size: 3
+
+# --- Score / win (sections 3, 4, 9) ---
+win:
+  # Objectif de win affiche (persistant via /compteurwin).
+  default-objective: 10
+  # Valeur de win au tout premier lancement (persistant, reset via /fallrush resetwin).
+  default-value: 0
+
+# --- Fin de manche / relance (sections 2, 8) ---
+round:
+  # Duree du decompte jaune avant relance automatique.
+  end-countdown-seconds: 5
+  # Cadence de rejeu de la file apres une reprise de pause (section 2, 11.1).
+  pause-replay-interval-ticks: 10   # 0.5s
+  # Abandon automatique si le joueur actif reste deconnecte (11.5), en secondes.
+  disconnect-abandon-seconds: 300
+
+# --- Joueur (sections 2, 6) ---
+player:
+  # Amplitude de la Saturation infinie (section 2). 0 = amplifier 0.
+  saturation-amplifier: 10
+  # Le joueur est-il invulnerable (section 6) — devrait rester true.
+  invulnerable: true
+
+# --- /removeblock (sections 4, 10) ---
+removeblock:
+  # 1 bloc max toutes les N ticks (0.3s = 6 ticks).
+  throttle-ticks: 6
+
+# --- /fire (section 4) ---
+fire:
+  # Duree par defaut du feu d'ambiance, en secondes.
+  default-seconds: 6
+
+# --- /jetpack (section 4) ---
+jetpack:
+  # Nombre de blocs d'elevation par defaut.
+  default-blocks: 8
+  # Amplitude de l'effet de Levitation applique.
+  levitation-amplifier: 4
+
+# --- Mobs (section 6, 11.3) ---
+mobs:
+  # Limite globale de mobs de manche simultanes (section 11.3).
+  global-limit: 50
+  # Stagger (en ticks) entre deux spawns d'une meme rafale (Creeper/Blaze).
+  spawn-stagger-ticks: 2
+  # Periode de verification du despawn au sol (section 6).
+  ground-check-ticks: 3
+  # Desactiver le loot des mobs de manche (recommande).
+  disable-loot: true
+
+# --- TNT (sections 4, 6) ---
+tnt:
+  # Delai avant explosion, en ticks (1 seconde = 20 ticks).
+  fuse-ticks: 20
+  # Distance des TNT supplementaires autour du joueur.
+  ring-distance: 3
+
+# --- Combos (section 7) ---
+combo:
+  # Fenetre glissante par defaut, en secondes.
+  window-seconds: 2.5
+  # Affichage du combo a partir de N >= ce seuil.
+  min-display: 2
+
+# --- Notifications / HUD (sections 3, 8) ---
+notifications:
+  # Quantite minimale (qte) a partir de laquelle "xN" est affiche (section 8).
+  quantity-badge-min: 5
+  # Durees d'affichage de la zone Title/Subtitle (section 3), en millisecondes.
+  min-display-ms: 1500
+  max-display-ms: 3000
+  fade-in-ms: 100
+  fade-out-ms: 300
+
+# Divers
+misc:
+  # Applique les gamerules recommandees (section 1) au demarrage.
+  apply-recommended-gamerules: true

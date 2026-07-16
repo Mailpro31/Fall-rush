@@ -1,0 +1,158 @@
+name: FallRush
+version: '${project.version}'
+main: com.fallrush.FallRushPlugin
+api-version: '1.21'
+description: Jeu TikTok Live "FALL RUSH" — survie sur des plateformes circulaires, piloté par les dons des spectateurs.
+author: FallRush
+load: POSTWORLD
+
+# ---------------------------------------------------------------------------
+# Toutes les commandes sont routees vers un unique dispatcher (CommandRouter).
+# La convention generale est /commande <spectateur> [quantite] (section 4).
+# ---------------------------------------------------------------------------
+commands:
+  # --- Compteur / score (fallrush.commande.compteur) ---
+  compteurwin:
+    description: Definit l'objectif de win (HUD).
+    usage: /compteurwin <valeur>
+    permission: fallrush.commande.compteur
+  addwin:
+    description: Ajoute n au score net (x multiplicateur actif).
+    usage: /addwin [n]
+    permission: fallrush.commande.compteur
+  removewin:
+    description: Retire n au score net (x multiplicateur actif), peut devenir negatif.
+    usage: /removewin [n]
+    permission: fallrush.commande.compteur
+  multi:
+    description: Applique un multiplicateur additif aux gains/pertes de /addwin et /removewin.
+    usage: /multi <multiplicateur> [duree_s]
+    permission: fallrush.commande.compteur
+  clearmulti:
+    description: Supprime le multiplicateur actif (retour a x1).
+    usage: /clearmulti
+    permission: fallrush.commande.compteur
+
+  # --- Gestion de manche (fallrush.commande.manche) ---
+  start:
+    description: Demarre la manche.
+    usage: /start
+    permission: fallrush.commande.manche
+  stop:
+    description: Stoppe la manche, annule la relance auto, nettoyage complet.
+    usage: /stop
+    permission: fallrush.commande.manche
+  pause:
+    description: Bascule pause / reprise.
+    usage: /pause
+    permission: fallrush.commande.manche
+  time:
+    description: Fixe la duree du chrono (nouvelle valeur par defaut permanente).
+    usage: /time <s>
+    permission: fallrush.commande.manche
+
+  # --- Gameplay pilote par les spectateurs (fallrush.commande.gameplay) ---
+  spawncreeper:
+    description: Spawn de Creepers sur le joueur.
+    usage: /spawncreeper <spec> [qte]
+    permission: fallrush.commande.gameplay
+  spawnzombie:
+    description: Spawn de Zombies sur la plateforme du joueur.
+    usage: /spawnzombie <spec> [qte]
+    permission: fallrush.commande.gameplay
+  spawnskeleton:
+    description: Spawn de Squelettes sur la plateforme du joueur.
+    usage: /spawnskeleton <spec> [qte]
+    permission: fallrush.commande.gameplay
+  spawnwarden:
+    description: Spawn de Wardens sur le joueur.
+    usage: /spawnwarden <spec> [qte]
+    permission: fallrush.commande.gameplay
+  spawnblaze:
+    description: Spawn de Blazes sur le joueur.
+    usage: /spawnblaze <spec> [qte]
+    permission: fallrush.commande.gameplay
+  spawncobweb:
+    description: Toile sous les pieds du joueur.
+    usage: /spawncobweb <spec>
+    permission: fallrush.commande.gameplay
+  spawntnt:
+    description: TNT sur et autour du joueur (fuse 1s, non letal).
+    usage: /spawntnt <spec> [qte]
+    permission: fallrush.commande.gameplay
+  removeblock:
+    description: Retire 1 bloc aleatoire d'une plateforme aleatoire (throttle 0.3s).
+    usage: /removeblock <spec>
+    permission: fallrush.commande.gameplay
+  addblock:
+    description: Restaure 1 bloc manquant aleatoire.
+    usage: /addblock <spec>
+    permission: fallrush.commande.gameplay
+  ice:
+    description: Transforme la plateforme courante (ou toutes avec 'all') en glace.
+    usage: /ice <spec> [all]
+    permission: fallrush.commande.gameplay
+  fire:
+    description: Feu d'ambiance sur toutes les plateformes (ne detruit rien).
+    usage: /fire <spec> [duree]
+    permission: fallrush.commande.gameplay
+  givesword:
+    description: Donne une epee Recul I (une seule a la fois).
+    usage: /givesword <spec>
+    permission: fallrush.commande.gameplay
+  jetpack:
+    description: Levitation du joueur sur N blocs.
+    usage: /jetpack <spec> [blocs]
+    permission: fallrush.commande.gameplay
+  addplatforme:
+    description: +1 etage, plateforme cible reparee avant TP.
+    usage: /addplatforme <spec>
+    permission: fallrush.commande.gameplay
+  removeplatforme:
+    description: Detruit integralement la plateforme du joueur (chute libre).
+    usage: /removeplatforme <spec>
+    permission: fallrush.commande.gameplay
+  repairall:
+    description: Repare toutes les plateformes (n'incremente pas l'etage).
+    usage: /repairall
+    permission: fallrush.commande.gameplay
+  killmobs:
+    description: Supprime tous les mobs de manche vivants.
+    usage: /killmobs
+    permission: fallrush.commande.gameplay
+  freezemob:
+    description: Gele tous les mobs pendant s secondes.
+    usage: /freezemob <s>
+    permission: fallrush.commande.gameplay
+
+  # --- Administration (fallrush.commande.admin) ---
+  crplugin:
+    description: Liste toutes les commandes du plugin dans le chat, par categorie.
+    usage: /crplugin
+    permission: fallrush.commande.admin
+  fallrush:
+    description: Administration (joueur actif, reset win, reload).
+    usage: /fallrush <setplayer|resetwin|reload|status> [args]
+    permission: fallrush.commande.admin
+
+permissions:
+  fallrush.*:
+    description: Acces total FallRush.
+    default: op
+    children:
+      fallrush.commande.gameplay: true
+      fallrush.commande.manche: true
+      fallrush.commande.compteur: true
+      fallrush.commande.admin: true
+  fallrush.commande.gameplay:
+    description: Spawns, pieges, plateformes, epee, jetpack (console/service uniquement).
+    default: op
+  fallrush.commande.manche:
+    description: /start, /stop, /pause, /time.
+    default: op
+  fallrush.commande.compteur:
+    description: /compteurwin, /addwin, /removewin, /multi, /clearmulti.
+    default: op
+  fallrush.commande.admin:
+    description: /crplugin, /fallrush (joueur actif, reset win).
+    default: op

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "fallrush",
+  "version": "${version}",
+  "name": "FALL RUSH HUD",
+  "description": "HUD client du jeu TikTok Live FALL RUSH : colonne d'etages, compteur WIN + multiplicateur, chrono et zone Title/Subtitle. Le client n'affiche que ce que le serveur envoie.",
+  "authors": ["FallRush"],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.fallrush.client.FallRushClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
